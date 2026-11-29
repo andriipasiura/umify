@@ -18,20 +18,14 @@ const diagram: DiagramCardData = {
 };
 
 describe('DiagramGrid', () => {
-  test('always renders the create card first', () => {
+  test('renders only diagrams, without create cards', () => {
     render(<DiagramGrid diagrams={[diagram]} />);
-    expect(screen.getByRole('button', { name: 'Create Diagram' })).toBeInTheDocument();
     expect(screen.getByText('Login Flow')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Create Diagram' })).not.toBeInTheDocument();
   });
 
   test('shows the empty state when there are no diagrams', () => {
     render(<DiagramGrid diagrams={[]} />);
     expect(screen.getByText('No diagrams match your filters')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Create Diagram' })).toBeInTheDocument();
-  });
-
-  test('renders a custom createCard slot', () => {
-    render(<DiagramGrid diagrams={[]} createCard={<button>Custom Create</button>} />);
-    expect(screen.getByText('Custom Create')).toBeInTheDocument();
   });
 });

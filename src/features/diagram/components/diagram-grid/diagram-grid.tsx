@@ -5,12 +5,10 @@ import { Show } from '@/components/utils/show';
 import { type DiagramCardData } from '@/features/diagram/types';
 import { cn } from '@/lib/utils';
 
-import { CreateDiagramCard } from '../create-diagram-card';
 import { DiagramCard } from '../diagram-card';
 
 type DiagramGridProps = {
   diagrams: DiagramCardData[];
-  createCard?: ReactNode;
   onEdit?: (diagram: DiagramCardData) => void;
   onToggleFavorite?: (diagram: DiagramCardData) => void;
   onDelete?: (diagram: DiagramCardData) => void;
@@ -34,7 +32,6 @@ const GRID_CLASSES =
 
 export const DiagramGrid = ({
   diagrams,
-  createCard = <CreateDiagramCard />,
   onEdit,
   onToggleFavorite,
   onDelete,
@@ -42,7 +39,6 @@ export const DiagramGrid = ({
   className,
 }: DiagramGridProps) => (
   <section className={cn(GRID_CLASSES, className)}>
-    {createCard}
     <Show when={diagrams.length > 0} fallback={emptyState}>
       {diagrams.map((diagram) => (
         <DiagramCard

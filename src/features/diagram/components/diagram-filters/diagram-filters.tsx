@@ -1,5 +1,7 @@
 'use client';
 
+import { type ReactNode } from 'react';
+
 import { SearchInput } from '@/components/search-input';
 import { Show } from '@/components/utils/show';
 import { useDiagramFilters } from '@/features/diagram/hooks/use-diagram-filters';
@@ -11,10 +13,11 @@ import { DiagramVisibilityTabs } from '../diagram-visibility-tabs';
 
 type DiagramFiltersProps = {
   availableTags: string[];
+  actions?: ReactNode;
   className?: string;
 };
 
-export const DiagramFilters = ({ availableTags, className }: DiagramFiltersProps) => {
+export const DiagramFilters = ({ availableTags, actions, className }: DiagramFiltersProps) => {
   const { search, visibility, sort, tags, setSearch, setVisibility, setSort, toggleTag } =
     useDiagramFilters();
 
@@ -29,6 +32,7 @@ export const DiagramFilters = ({ availableTags, className }: DiagramFiltersProps
           className="flex-1"
         />
         <DiagramSortMenu value={sort} onChange={setSort} />
+        {actions}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
