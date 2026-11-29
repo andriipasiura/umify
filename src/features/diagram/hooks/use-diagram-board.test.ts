@@ -58,16 +58,6 @@ describe('useDiagramBoard', () => {
     expect(result.current.deleting).toBeNull();
   });
 
-  test('opens and closes create modal', () => {
-    const { result } = renderHook(() => useDiagramBoard([]));
-
-    act(() => result.current.openCreate());
-    expect(result.current.isCreateOpen).toBe(true);
-
-    act(() => result.current.closeCreate());
-    expect(result.current.isCreateOpen).toBe(false);
-  });
-
   test('opens and closes edit modal', () => {
     const { result } = renderHook(() => useDiagramBoard([diagram]));
 

@@ -1,4 +1,3 @@
-import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 
 import { render, screen } from '@/test/render';
@@ -32,31 +31,5 @@ describe('DiagramBoard', () => {
   test('renders diagrams', () => {
     render(<DiagramBoard diagrams={[diagram]} />);
     expect(screen.getByText('Login Flow')).toBeInTheDocument();
-  });
-
-  test('create card opens the create modal', async () => {
-    const user = userEvent.setup();
-    render(<DiagramBoard diagrams={[]} />);
-
-    await user.click(screen.getByRole('button', { name: 'Create Diagram' }));
-    expect(screen.getByRole('dialog', { name: 'Create Diagram' })).toBeInTheDocument();
-  });
-
-  test('generate card opens the AI generation dialog', async () => {
-    const user = userEvent.setup();
-    render(<DiagramBoard diagrams={[]} />);
-
-    await user.click(screen.getByRole('button', { name: 'Generate with AI' }));
-    expect(screen.getByRole('dialog', { name: 'Generate with AI' })).toBeInTheDocument();
-  });
-
-  test('favorites board has no create or generate cards', () => {
-    render(<DiagramBoard diagrams={[]} variant="favorites" />);
-    expect(screen.queryByRole('button', { name: 'Generate with AI' })).not.toBeInTheDocument();
-  });
-
-  test('create card is always enabled', () => {
-    render(<DiagramBoard diagrams={[]} />);
-    expect(screen.getByRole('button', { name: 'Create Diagram' })).not.toBeDisabled();
   });
 });

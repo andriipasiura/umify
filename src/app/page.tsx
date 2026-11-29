@@ -5,13 +5,14 @@ import { Suspense } from 'react';
 import { auth } from '@/auth';
 import { DashboardShell } from '@/components/dashboard-shell';
 import { PageHeader } from '@/components/page-header';
-import { Show } from '@/components/utils/show';
 import { OAuthButton } from '@/features/auth/client';
 import { signInWithGithub, signInWithGoogle, signOutAction } from '@/features/auth/server';
 import {
   DiagramBoard,
+  DiagramCreateActions,
   DiagramFilters,
   DiagramListSkeleton,
+  DiagramsEmptyState,
   GuestDiagramEditor,
   GuestDiagramMigrator,
 } from '@/features/diagram/client';
@@ -85,7 +86,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <div className="relative mx-auto flex w-full max-w-5xl flex-col gap-6">
         <PageHeader title={HEADING} subtitle={SUBTITLE} className="mt-20" />
 
-        <DiagramFilters availableTags={availableTags} />
+        <DiagramFilters availableTags={availableTags} actions={<DiagramCreateActions />} />
 
         <Suspense key={JSON.stringify(filters)} fallback={<DiagramListSkeleton />}>
           <DiagramsResolver filters={filters} />
@@ -102,13 +103,13 @@ type DiagramsResolverProps = {
 const DiagramsResolver = async ({ filters }: DiagramsResolverProps) => {
   const { diagrams, shownCount, totalCount } = await getDiagramsList(filters);
 
+  if (totalCount === 0) return <DiagramsEmptyState />;
+
   return (
     <div className="flex flex-col gap-3">
-      <Show when={totalCount > 0}>
-        <p className="text-muted-foreground text-sm">
-          Showing {shownCount} of {totalCount} diagrams
-        </p>
-      </Show>
+      <p className="text-muted-foreground text-sm">
+        Showing {shownCount} of {totalCount} diagrams
+      </p>
       <DiagramBoard diagrams={diagrams} />
     </div>
   );

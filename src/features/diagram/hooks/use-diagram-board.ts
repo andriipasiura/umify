@@ -35,16 +35,8 @@ export const useDiagramBoard = (
   const [optimisticDiagrams, dispatch] = useOptimistic(initialDiagrams, optimisticReducer);
   const [isPending, startTransition] = useTransition();
 
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [isGenerateOpen, setIsGenerateOpen] = useState(false);
   const [editing, setEditing] = useState<DiagramCardData | null>(null);
   const [deleting, setDeleting] = useState<DiagramCardData | null>(null);
-
-  const openCreate = useCallback(() => setIsCreateOpen(true), []);
-  const closeCreate = useCallback(() => setIsCreateOpen(false), []);
-
-  const openGenerate = useCallback(() => setIsGenerateOpen(true), []);
-  const closeGenerate = useCallback(() => setIsGenerateOpen(false), []);
 
   const openEdit = useCallback((diagram: DiagramCardData) => setEditing(diagram), []);
   const closeEdit = useCallback(() => setEditing(null), []);
@@ -78,14 +70,8 @@ export const useDiagramBoard = (
   return {
     diagrams: optimisticDiagrams,
     isPending,
-    isCreateOpen,
-    isGenerateOpen,
     editing,
     deleting,
-    openCreate,
-    closeCreate,
-    openGenerate,
-    closeGenerate,
     openEdit,
     closeEdit,
     openDelete,
