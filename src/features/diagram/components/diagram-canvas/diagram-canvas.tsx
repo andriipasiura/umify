@@ -144,7 +144,7 @@ const DiagramCanvasInner = ({
         >
           <DiagramToolbar
             orientation="horizontal"
-            className="nopan max-w-[calc(100vw-30px)] touch-pan-x [scrollbar-width:none] overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]"
+            className="nopan max-w-[calc(100vw-30px)] touch-pan-x scrollbar-none overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]"
             tool={tool}
             onSelectTool={setTool}
             activeRelation={activeRelation}
@@ -159,7 +159,7 @@ const DiagramCanvasInner = ({
           pannable
           zoomable
           nodeColor={(node) => miniMapNodeColor(node as UmlNode)}
-          className="!bg-background rounded-md border max-md:hidden"
+          className="bg-background! mb-19! rounded-md border max-md:hidden"
           maskColor="var(--muted)"
         />
         {topLeftPanel && <Panel position="top-left">{topLeftPanel}</Panel>}

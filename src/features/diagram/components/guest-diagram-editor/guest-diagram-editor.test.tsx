@@ -68,6 +68,13 @@ describe('GuestDiagramEditor', () => {
     expect(queryByText('Sign in to save your work')).toBeInTheDocument();
   });
 
+  test('opens the sign-in dialog when the AI chat button is clicked', async () => {
+    const { getByRole, queryByText } = render(<GuestDiagramEditor signInSlot={SIGN_IN_SLOT} />);
+
+    await userEvent.click(getByRole('button', { name: 'Ask AI' }));
+    expect(queryByText('Sign in to save your work')).toBeInTheDocument();
+  });
+
   test('opens the sign-in dialog on Ctrl+S', async () => {
     const { queryByText } = render(<GuestDiagramEditor signInSlot={SIGN_IN_SLOT} />);
 

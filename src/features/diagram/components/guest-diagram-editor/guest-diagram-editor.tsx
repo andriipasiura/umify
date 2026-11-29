@@ -5,6 +5,7 @@ import { type ReactNode, useCallback, useState } from 'react';
 
 import { UmifyMark } from '@/components/icons/umify-mark';
 import { Button } from '@/components/ui/button';
+import { AiChatFab } from '@/features/diagram/components/ai-chat';
 import { DiagramCanvas } from '@/features/diagram/components/diagram-canvas';
 import { DiagramTitle } from '@/features/diagram/components/diagram-title';
 import { DiagramZoomControlsPanel } from '@/features/diagram/components/diagram-zoom-controls';
@@ -41,7 +42,7 @@ export const GuestDiagramEditor = ({ signInSlot }: GuestDiagramEditorProps) => {
           Sign in
         </Button>
       </header>
-      <div className="flex-1 overflow-hidden">
+      <div className="relative flex-1 overflow-hidden">
         <DiagramCanvas
           topLeftPanel={
             <Button variant="outline" size="sm" onClick={promptSignIn}>
@@ -63,6 +64,7 @@ export const GuestDiagramEditor = ({ signInSlot }: GuestDiagramEditorProps) => {
             </div>
           }
         />
+        <AiChatFab onClick={promptSignIn} />
       </div>
       <GuestSignInDialog open={dialogOpen} onOpenChange={setDialogOpen}>
         {signInSlot}

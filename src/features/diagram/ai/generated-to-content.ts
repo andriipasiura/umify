@@ -15,7 +15,7 @@ const centerOf = (kind: LayoutNode['kind'], p: Point): Point => ({
   y: p.y + NODE_SIZE[kind].height / 2,
 });
 
-const pickHandles = (source: Point, target: Point): [Handle, Handle] => {
+export const pickHandles = (source: Point, target: Point): [Handle, Handle] => {
   const dx = target.x - source.x;
   const dy = target.y - source.y;
   if (Math.abs(dx) >= Math.abs(dy)) return dx >= 0 ? ['right', 'left'] : ['left', 'right'];

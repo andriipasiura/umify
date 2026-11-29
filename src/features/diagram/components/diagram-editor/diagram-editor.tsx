@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { ContentLayout } from '@/components/content-layout';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
+import { AiChat } from '@/features/diagram/components/ai-chat';
 import { DiagramCanvas } from '@/features/diagram/components/diagram-canvas';
 import { DiagramExport } from '@/features/diagram/components/diagram-export';
 import { DiagramShare } from '@/features/diagram/components/diagram-share';
@@ -53,8 +54,8 @@ export const DiagramEditor = ({ id, title, visibility, nodes, edges }: DiagramEd
         }
         rightSlot={<ThemeToggle className="ml-auto" />}
       />
-      <div className="flex h-full w-full flex-col">
-        <div className="flex-1 overflow-hidden">
+      <div className="relative flex h-full w-full overflow-hidden">
+        <div className="min-w-0 flex-1 overflow-hidden">
           <DiagramCanvas
             topLeftPanel={<DiagramStatus status={save.status} onClick={() => save.saveNow()} />}
             topCenterPanel={<DiagramTitle {...diagramTitle} />}
@@ -67,6 +68,7 @@ export const DiagramEditor = ({ id, title, visibility, nodes, edges }: DiagramEd
             }
           />
         </div>
+        <AiChat diagramId={id} />
         <LeaveDiagramDialog {...leaveGuard} />
       </div>
     </ContentLayout>

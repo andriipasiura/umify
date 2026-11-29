@@ -67,7 +67,7 @@ const kindError = (r: GeneratedRelation, a: ElementKind, b: ElementKind): string
   }
 };
 
-const findCycle = (edges: [string, string][]): string[] | null => {
+export const findCycle = (edges: [string, string][]): string[] | null => {
   const graph = new Map<string, string[]>();
   for (const [from, to] of edges) graph.set(from, [...(graph.get(from) ?? []), to]);
 
