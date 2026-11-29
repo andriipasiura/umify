@@ -37,6 +37,7 @@ type DiagramActions = {
   undo: () => void;
   redo: () => void;
   load: (snapshot: Snapshot, options?: { dirty?: boolean }) => void;
+  applyContent: (snapshot: Snapshot) => void;
   markSaved: () => void;
   setActiveRelation: (relation: UmlRelation) => void;
 };
@@ -150,6 +151,13 @@ export const useDiagramStore = create<DiagramState & DiagramActions>()(
         s.past = [];
         s.future = [];
         s.dirty = options?.dirty ?? false;
+      }),
+
+    applyContent: (snap) =>
+      set((s) => {
+        commit(s);
+        s.nodes = snap.nodes;
+        s.edges = snap.edges;
       }),
 
     markSaved: () =>

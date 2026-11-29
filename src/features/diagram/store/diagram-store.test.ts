@@ -81,6 +81,18 @@ describe('undo / redo', () => {
   });
 });
 
+describe('applyContent', () => {
+  test('replaces the content as one undoable, dirty step', () => {
+    useDiagramStore.getState().load({ nodes: [actor], edges: [] });
+    useDiagramStore.getState().applyContent({ nodes: [actor, uc], edges: [] });
+    expect(useDiagramStore.getState().nodes).toHaveLength(2);
+    expect(useDiagramStore.getState().dirty).toBe(true);
+
+    useDiagramStore.getState().undo();
+    expect(useDiagramStore.getState().nodes.map((n) => n.id)).toEqual(['a1']);
+  });
+});
+
 describe('load', () => {
   test('resets dirty and history', () => {
     useDiagramStore.getState().addNode(actor);
