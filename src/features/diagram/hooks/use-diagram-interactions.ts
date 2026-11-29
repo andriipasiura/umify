@@ -21,13 +21,15 @@ import {
   type UmlNodeKind,
 } from '../types';
 
+const PAN_MOUSE_BUTTONS = [1, 2];
+
 type InteractionProps = {
   onPaneClick: (e: ReactMouseEvent) => void;
   onNodeClick: (e: ReactMouseEvent, node: Node) => void;
   onEdgeClick: (e: ReactMouseEvent, edge: Edge) => void;
   onDrop: (e: DragEvent<HTMLDivElement>) => void;
   onDragOver: (e: DragEvent<HTMLDivElement>) => void;
-  panOnDrag: boolean;
+  panOnDrag: boolean | number[];
   nodesDraggable: boolean;
   selectionOnDrag: boolean;
 };
@@ -72,7 +74,7 @@ export const useDiagramInteractions = (): InteractionProps => {
     e.dataTransfer.dropEffect = 'move';
   };
 
-  const panOnDrag = tool === TOOL_PAN;
+  const panOnDrag = tool === TOOL_PAN ? true : PAN_MOUSE_BUTTONS;
   const nodesDraggable = tool === TOOL_SELECT || tool === TOOL_PAN;
   const selectionOnDrag = tool === TOOL_SELECT;
 

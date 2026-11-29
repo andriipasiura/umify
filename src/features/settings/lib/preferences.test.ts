@@ -5,7 +5,18 @@ import { parsePreferences } from './preferences';
 describe('parsePreferences', () => {
   test('applies defaults when all values are missing', () => {
     const result = parsePreferences({});
-    expect(result).toEqual({ colorTheme: 'caffeine', autoSave: true, autoSaveInterval: 30 });
+    expect(result).toEqual({
+      colorTheme: 'caffeine',
+      autoSave: true,
+      autoSaveInterval: 30,
+      showMiniMap: false,
+    });
+  });
+
+  test('shows the minimap only when explicitly enabled', () => {
+    expect(parsePreferences({ showMiniMap: 'true' }).showMiniMap).toBe(true);
+    expect(parsePreferences({ showMiniMap: 'false' }).showMiniMap).toBe(false);
+    expect(parsePreferences({ showMiniMap: '1' }).showMiniMap).toBe(false);
   });
 
   test('parses a valid color theme', () => {
@@ -44,7 +55,13 @@ describe('parsePreferences', () => {
       colorTheme: 'violet',
       autoSave: 'false',
       autoSaveInterval: '15',
+      showMiniMap: 'true',
     });
-    expect(result).toEqual({ colorTheme: 'violet', autoSave: false, autoSaveInterval: 15 });
+    expect(result).toEqual({
+      colorTheme: 'violet',
+      autoSave: false,
+      autoSaveInterval: 15,
+      showMiniMap: true,
+    });
   });
 });
