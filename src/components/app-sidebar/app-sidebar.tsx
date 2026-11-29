@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { UmifyLogo } from '@/components/icons/umify-logo';
 import { UmifyMark } from '@/components/icons/umify-mark';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -54,12 +55,9 @@ export const AppSidebar = ({
     <TooltipProvider>
       <Sidebar collapsible="icon" className={className} variant="inset">
         <SidebarHeader>
-          <div className="flex items-center gap-2 p-0.5 py-1.5">
-            <UmifyMark className="-translate-x-[2.5px]" />
-            <div className="flex flex-col leading-tight group-data-[collapsible=icon]:hidden">
-              <span className="text-xs font-semibold">UmiFy</span>
-              <span className="text-muted-foreground truncate text-xs">Free UML-tool</span>
-            </div>
+          <div className="flex h-12 items-center px-1.5">
+            <UmifyLogo className="h-6.5 group-data-[collapsible=icon]:hidden" />
+            <UmifyMark className="hidden h-6.5 group-data-[collapsible=icon]:block" />
           </div>
         </SidebarHeader>
         <SidebarContent>

@@ -2,7 +2,7 @@ import { type Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { UmifyMark } from '@/components/icons/umify-mark';
+import { UmifyLogo } from '@/components/icons/umify-logo';
 import { Badge } from '@/components/ui/badge';
 import { DiagramViewer } from '@/features/diagram/client';
 import { getPublicDiagram } from '@/features/diagram/server';
@@ -53,8 +53,7 @@ export default async function SharePage({ params }: SharePageProps) {
     <>
       <header className="bg-background flex h-12 shrink-0 items-center gap-3 border-b px-4">
         <Link href={routes.home} className="flex items-center gap-2">
-          <UmifyMark className="size-6 text-sm" />
-          <span className="text-sm font-semibold">UmiFy</span>
+          <UmifyLogo className="h-6" />
         </Link>
         <span className="text-muted-foreground">/</span>
         <h1 className="truncate text-sm font-medium">{diagram.title}</h1>

@@ -19,7 +19,7 @@ describe('DashboardShell', () => {
       </DashboardShell>,
     );
 
-    expect(screen.getByText('UmiFy')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'UmiFy' })).toBeInTheDocument();
     expect(screen.getByText('Dashboard content')).toBeInTheDocument();
   });
 });

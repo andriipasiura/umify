@@ -24,8 +24,7 @@ describe('AppSidebar', () => {
   test('renders the brand header and all nav links', () => {
     renderSidebar();
 
-    expect(screen.getByText('UmiFy')).toBeInTheDocument();
-    expect(screen.getByText('Free UML-tool')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'UmiFy' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /diagrams/i })).toHaveAttribute('href', '/');
     expect(screen.getByRole('link', { name: /favorites/i })).toHaveAttribute('href', '/favorites');
     expect(screen.getByRole('link', { name: /settings/i })).toHaveAttribute('href', '/settings');

@@ -1,15 +1,16 @@
+import { SKEW, STROKE, UGlyph } from '@/components/icons/umify-logo/umify-glyphs';
 import { cn } from '@/lib/utils';
 
 type UmifyMarkProps = { className?: string };
 
 export const UmifyMark = ({ className }: UmifyMarkProps) => (
-  <span
+  <svg
     aria-hidden="true"
-    className={cn(
-      'bg-primary text-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-md text-xl font-bold',
-      className,
-    )}
+    viewBox="4 3 24 30"
+    className={cn('text-foreground h-7 w-auto shrink-0', className)}
   >
-    U
-  </span>
+    <g transform={SKEW} fill="none" stroke="currentColor" strokeWidth={STROKE}>
+      <UGlyph />
+    </g>
+  </svg>
 );
