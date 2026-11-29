@@ -3,7 +3,7 @@
 import { Download, Share2 } from 'lucide-react';
 import { type ReactNode, useCallback, useState } from 'react';
 
-import { UmifyMark } from '@/components/icons/umify-mark';
+import { UmifyLogo } from '@/components/icons/umify-logo';
 import { Button } from '@/components/ui/button';
 import { AiChatFab } from '@/features/diagram/components/ai-chat';
 import { DiagramCanvas } from '@/features/diagram/components/diagram-canvas';
@@ -34,10 +34,7 @@ export const GuestDiagramEditor = ({ signInSlot }: GuestDiagramEditorProps) => {
   return (
     <div className="flex h-full w-full flex-col">
       <header className="bg-background sticky top-0 z-50 flex h-[var(--header-height)] shrink-0 items-center justify-between gap-2 border-b px-4">
-        <div className="flex items-center gap-2">
-          <UmifyMark className="-translate-x-[2.5px]" />
-          <span className="text-sm font-semibold">UmiFy</span>
-        </div>
+        <UmifyLogo />
         <Button size="sm" onClick={promptSignIn}>
           Sign in
         </Button>

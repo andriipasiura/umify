@@ -42,44 +42,44 @@ describe('GuestDiagramEditor', () => {
   test('opens the sign-in dialog when Save is clicked', async () => {
     const { getByRole, queryByText } = render(<GuestDiagramEditor signInSlot={SIGN_IN_SLOT} />);
 
-    expect(queryByText('Sign in to save your work')).not.toBeInTheDocument();
+    expect(queryByText('Save your diagram')).not.toBeInTheDocument();
     await userEvent.click(getByRole('button', { name: 'Save' }));
-    expect(queryByText('Sign in to save your work')).toBeInTheDocument();
+    expect(queryByText('Save your diagram')).toBeInTheDocument();
   });
 
   test('opens the sign-in dialog when Share is clicked', async () => {
     const { getByRole, queryByText } = render(<GuestDiagramEditor signInSlot={SIGN_IN_SLOT} />);
 
     await userEvent.click(getByRole('button', { name: /Share/ }));
-    expect(queryByText('Sign in to save your work')).toBeInTheDocument();
+    expect(queryByText('Save your diagram')).toBeInTheDocument();
   });
 
   test('opens the sign-in dialog when Export is clicked', async () => {
     const { getByRole, queryByText } = render(<GuestDiagramEditor signInSlot={SIGN_IN_SLOT} />);
 
     await userEvent.click(getByRole('button', { name: /Export/ }));
-    expect(queryByText('Sign in to save your work')).toBeInTheDocument();
+    expect(queryByText('Save your diagram')).toBeInTheDocument();
   });
 
   test('opens the sign-in dialog when the header Sign in button is clicked', async () => {
     const { getByRole, queryByText } = render(<GuestDiagramEditor signInSlot={SIGN_IN_SLOT} />);
 
     await userEvent.click(getByRole('button', { name: 'Sign in' }));
-    expect(queryByText('Sign in to save your work')).toBeInTheDocument();
+    expect(queryByText('Save your diagram')).toBeInTheDocument();
   });
 
   test('opens the sign-in dialog when the AI chat button is clicked', async () => {
     const { getByRole, queryByText } = render(<GuestDiagramEditor signInSlot={SIGN_IN_SLOT} />);
 
     await userEvent.click(getByRole('button', { name: 'Ask AI' }));
-    expect(queryByText('Sign in to save your work')).toBeInTheDocument();
+    expect(queryByText('Save your diagram')).toBeInTheDocument();
   });
 
   test('opens the sign-in dialog on Ctrl+S', async () => {
     const { queryByText } = render(<GuestDiagramEditor signInSlot={SIGN_IN_SLOT} />);
 
     await userEvent.keyboard('{Control>}s{/Control}');
-    expect(queryByText('Sign in to save your work')).toBeInTheDocument();
+    expect(queryByText('Save your diagram')).toBeInTheDocument();
   });
 
   test('renders the passed-in signInSlot inside the dialog', async () => {

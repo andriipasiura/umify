@@ -13,7 +13,7 @@ describe('GuestSignInDialog', () => {
       </GuestSignInDialog>,
     );
 
-    expect(screen.getByText('Sign in to save your work')).toBeInTheDocument();
+    expect(screen.getByText('Save your diagram')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Continue with Google' })).toBeInTheDocument();
   });
 
@@ -24,6 +24,6 @@ describe('GuestSignInDialog', () => {
       </GuestSignInDialog>,
     );
 
-    expect(screen.queryByText('Sign in to save your work')).not.toBeInTheDocument();
+    expect(screen.queryByText('Save your diagram')).not.toBeInTheDocument();
   });
 });

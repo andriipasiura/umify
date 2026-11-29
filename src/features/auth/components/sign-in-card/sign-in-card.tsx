@@ -30,7 +30,7 @@ export const SignInCard = ({
     )}
   >
     <CardHeader className="flex flex-col items-center gap-4 px-0 text-center">
-      <UmifyMark className="ring-foreground/10 shadow-primary/25 size-12 rounded-lg text-2xl shadow-lg ring-1" />
+      <UmifyMark className="h-12" />
       <div className="flex flex-col gap-1.5">
         <CardTitle className="text-2xl">{title}</CardTitle>
         <CardDescription className="text-balance">{description}</CardDescription>
