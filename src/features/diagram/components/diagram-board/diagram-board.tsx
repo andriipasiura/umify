@@ -1,7 +1,8 @@
 'use client';
 
-import { Sparkles, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 
+import { AiMark } from '@/components/icons/ai-mark';
 import { Show } from '@/components/utils/show';
 import { useDiagramBoard } from '@/features/diagram/hooks/use-diagram-board';
 import { type DiagramCardData } from '@/features/diagram/types';
@@ -66,7 +67,7 @@ export const DiagramBoard = ({ diagrams, variant = 'all' }: DiagramBoardProps) =
                 onClick={openGenerate}
                 title={GENERATE_TITLE}
                 subtitle={GENERATE_SUBTITLE}
-                icon={<Sparkles className="text-primary size-5" />}
+                icon={<AiMark className="text-primary size-5" />}
               />
             </>
           )

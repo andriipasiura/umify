@@ -1,11 +1,11 @@
 'use client';
 
-import { Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 
 import { ContentLayout } from '@/components/content-layout';
+import { AiMark } from '@/components/icons/ai-mark';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { Show } from '@/components/utils/show';
@@ -49,7 +49,7 @@ const EmptyState = () => (
   <ContentLayout>
     <DiagramTopbar leftSlot={<BackLink />} rightSlot={<ThemeToggle className="ml-auto" />} />
     <div className="text-muted-foreground flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
-      <Sparkles className="size-8 opacity-60" />
+      <AiMark className="size-8 opacity-60" />
       <p className="text-foreground text-sm font-medium">{EMPTY_HEADING}</p>
       <p className="text-xs">{EMPTY_HINT}</p>
       <Button asChild size="sm" className="mt-2">
