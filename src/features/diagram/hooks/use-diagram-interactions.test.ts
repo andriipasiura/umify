@@ -127,9 +127,9 @@ describe('useDiagramInteractions', () => {
       expect(result.current.panOnDrag).toBe(true);
     });
 
-    test('panOnDrag=false for select tool', () => {
+    test('select tool pans only with the middle or right mouse button', () => {
       const { result } = renderHook(() => useDiagramInteractions());
-      expect(result.current.panOnDrag).toBe(false);
+      expect(result.current.panOnDrag).toEqual([1, 2]);
     });
 
     test('nodesDraggable=true for select and pan', () => {

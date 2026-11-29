@@ -10,11 +10,13 @@ export type Preferences = {
   colorTheme: ColorThemeId;
   autoSave: boolean;
   autoSaveInterval: AutoSaveInterval;
+  showMiniMap: boolean;
 };
 
 export const COOKIE_COLOR_THEME = 'ui-color-theme';
 export const COOKIE_AUTO_SAVE = 'ui-auto-save';
 export const COOKIE_AUTO_SAVE_INTERVAL = 'ui-auto-save-interval';
+export const COOKIE_SHOW_MINIMAP = 'ui-show-minimap';
 
 const VALID_THEME_IDS = new Set<string>(COLOR_THEMES.map((t) => t.id));
 const VALID_INTERVALS = new Set<number>(AUTO_SAVE_INTERVALS.map((i) => i.value));
@@ -23,6 +25,7 @@ export const parsePreferences = (raw: {
   colorTheme?: string;
   autoSave?: string;
   autoSaveInterval?: string;
+  showMiniMap?: string;
 }): Preferences => {
   const colorTheme: ColorThemeId = VALID_THEME_IDS.has(raw.colorTheme ?? '')
     ? (raw.colorTheme as ColorThemeId)
@@ -35,5 +38,7 @@ export const parsePreferences = (raw: {
     ? (parsedInterval as AutoSaveInterval)
     : DEFAULT_AUTO_SAVE_INTERVAL;
 
-  return { colorTheme, autoSave, autoSaveInterval };
+  const showMiniMap = raw.showMiniMap === 'true';
+
+  return { colorTheme, autoSave, autoSaveInterval, showMiniMap };
 };

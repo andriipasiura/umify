@@ -5,6 +5,7 @@ import {
   AutoSaveSettings,
   ColorThemePicker,
   DangerZone,
+  MiniMapSettings,
   SettingsSection,
   ThemeModeToggle,
 } from '@/features/settings/client';
@@ -31,7 +32,10 @@ export default async function SettingsPage() {
       </SettingsSection>
 
       <SettingsSection title="Editor">
-        <AutoSaveSettings />
+        <div className="divide-y">
+          <AutoSaveSettings />
+          <MiniMapSettings />
+        </div>
       </SettingsSection>
 
       <SettingsSection title="Account">

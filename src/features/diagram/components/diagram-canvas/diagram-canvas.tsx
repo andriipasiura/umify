@@ -11,7 +11,7 @@ import {
   ReactFlow,
   ReactFlowProvider,
 } from '@xyflow/react';
-import { type CSSProperties, useMemo } from 'react';
+import { type CSSProperties, useEffect, useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import { DiagramToolbar } from '@/features/diagram/components/diagram-toolbar';
@@ -24,9 +24,15 @@ import {
 } from '@/features/diagram/lib/diagram-canvas-utils';
 import { miniMapNodeColor } from '@/features/diagram/lib/minimap-node-color';
 import { useDiagramStore } from '@/features/diagram/store/diagram-store';
-import { useEditorStore } from '@/features/diagram/store/editor-store';
+import { TOOL_PAN, TOOL_SELECT, useEditorStore } from '@/features/diagram/store/editor-store';
 import { UML_EDGE_TYPE, type UmlNode } from '@/features/diagram/types';
+import { usePreferences } from '@/features/settings/components/preferences-provider';
 import { cn } from '@/lib/utils';
+
+const TOUCH_QUERY = '(pointer: coarse)';
+
+const defaultToolForDevice = () =>
+  window.matchMedia?.(TOUCH_QUERY).matches ? TOOL_PAN : TOOL_SELECT;
 
 const withEnterAnimation = (nodes: UmlNode[]): UmlNode[] =>
   nodes.map((node, index) => ({
@@ -82,6 +88,12 @@ const DiagramCanvasInner = ({
     useShallow((s) => ({ tool: s.tool, setTool: s.setTool })),
   );
 
+  const { showMiniMap } = usePreferences();
+
+  useEffect(() => {
+    setTool(defaultToolForDevice());
+  }, [setTool]);
+
   const {
     onPaneClick,
     onNodeClick,
@@ -115,6 +127,7 @@ const DiagramCanvasInner = ({
         onDrop={onDrop}
         onDragOver={onDragOver}
         panOnDrag={panOnDrag}
+        panOnScroll
         nodesDraggable={nodesDraggable}
         selectionOnDrag={selectionOnDrag}
         deleteKeyCode={['Delete', 'Backspace']}
@@ -155,13 +168,15 @@ const DiagramCanvasInner = ({
             canRedo={future.length > 0}
           />
         </Panel>
-        <MiniMap
-          pannable
-          zoomable
-          nodeColor={(node) => miniMapNodeColor(node as UmlNode)}
-          className="bg-background! mb-19! rounded-md border max-md:hidden"
-          maskColor="var(--muted)"
-        />
+        {showMiniMap && (
+          <MiniMap
+            pannable
+            zoomable
+            nodeColor={(node) => miniMapNodeColor(node as UmlNode)}
+            className="bg-background! mb-19! rounded-md border max-md:hidden"
+            maskColor="var(--muted)"
+          />
+        )}
         {topLeftPanel && <Panel position="top-left">{topLeftPanel}</Panel>}
         {topCenterPanel && <Panel position="top-center">{topCenterPanel}</Panel>}
         {topRightPanel && <Panel position="top-right">{topRightPanel}</Panel>}

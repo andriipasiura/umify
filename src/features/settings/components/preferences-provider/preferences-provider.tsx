@@ -9,6 +9,7 @@ import {
   COOKIE_AUTO_SAVE,
   COOKIE_AUTO_SAVE_INTERVAL,
   COOKIE_COLOR_THEME,
+  COOKIE_SHOW_MINIMAP,
   type Preferences,
 } from '../../lib/preferences';
 
@@ -22,6 +23,7 @@ type PreferencesContextValue = Preferences & {
   setColorTheme: (id: ColorThemeId) => void;
   setAutoSave: (enabled: boolean) => void;
   setAutoSaveInterval: (interval: AutoSaveInterval) => void;
+  setShowMiniMap: (show: boolean) => void;
 };
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
@@ -50,9 +52,14 @@ export const PreferencesProvider = ({ initial, children }: PreferencesProviderPr
     setCookie(COOKIE_AUTO_SAVE_INTERVAL, String(interval));
   }, []);
 
+  const setShowMiniMap = useCallback((show: boolean) => {
+    setPrefs((p) => ({ ...p, showMiniMap: show }));
+    setCookie(COOKIE_SHOW_MINIMAP, String(show));
+  }, []);
+
   return (
     <PreferencesContext.Provider
-      value={{ ...prefs, setColorTheme, setAutoSave, setAutoSaveInterval }}
+      value={{ ...prefs, setColorTheme, setAutoSave, setAutoSaveInterval, setShowMiniMap }}
     >
       {children}
     </PreferencesContext.Provider>
