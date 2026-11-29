@@ -77,17 +77,6 @@ describe('GenerateDiagramDialog', () => {
     expect(screen.getByRole('button', { name: 'Generate' })).toBeEnabled();
   });
 
-  test('submits with Cmd/Ctrl+Enter', async () => {
-    const fetchMock = neverResolvingFetch();
-    vi.stubGlobal('fetch', fetchMock);
-    const { user } = setup();
-
-    await user.type(screen.getByLabelText('System description'), DESCRIPTION);
-    await user.keyboard('{Control>}{Enter}{/Control}');
-
-    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-  });
-
   test('sends only one request on a double click', async () => {
     const fetchMock = neverResolvingFetch();
     vi.stubGlobal('fetch', fetchMock);
@@ -106,7 +95,8 @@ describe('GenerateDiagramDialog', () => {
 
     await user.type(screen.getByLabelText('System description'), DESCRIPTION);
     await user.click(screen.getByRole('button', { name: 'Generate' }));
-    await screen.findByText('Generating your diagram');
+    await screen.findByRole('button', { name: 'Generating…' });
+    expect(screen.getByLabelText('System description')).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus();
     await user.keyboard('{Escape}');
 

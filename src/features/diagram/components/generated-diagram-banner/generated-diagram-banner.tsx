@@ -1,7 +1,8 @@
 'use client';
 
-import { RotateCw, Sparkles, Trash2, X } from 'lucide-react';
+import { RotateCw, Trash2, X } from 'lucide-react';
 
+import { AiMark } from '@/components/icons/ai-mark';
 import { Button } from '@/components/ui/button';
 
 const LEAD = 'Generated with AI.';
@@ -31,7 +32,7 @@ export const GeneratedDiagramBanner = ({
     role="status"
     className="border-primary/20 bg-primary/5 dark:bg-primary/10 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-2 flex h-11 shrink-0 items-center gap-1.5 border-b px-3 text-sm motion-safe:duration-200"
   >
-    <Sparkles className="text-primary size-4 shrink-0" aria-hidden />
+    <AiMark className="text-primary size-4" />
     <p className="min-w-0 flex-1 truncate">
       <span className="font-medium">{LEAD}</span>{' '}
       <span className="text-muted-foreground">{HINT}</span>
